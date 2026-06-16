@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/submit", "destination": "/public/submit.html" },
+    { "source": "/card/:chipId", "destination": "/public/card.html" },
+    { "source": "/admin", "destination": "/public/admin/index.html" },
+    { "source": "/admin/", "destination": "/public/admin/index.html" },
+    { "source": "/api/:path*", "destination": "/api/:path*" }
+  ]
+}

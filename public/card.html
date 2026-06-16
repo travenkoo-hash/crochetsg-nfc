@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Gift Message — CrochetSG</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(145deg, #fdf0f4 0%, #fdf6f0 60%, #f0f4fd 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 32px 16px 64px;
+      color: #3a2e2a;
+    }
+
+    /* Loading */
+    #loadingState {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 80px;
+      gap: 16px;
+      color: #a07060;
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid #f0d0d8;
+      border-top-color: #c0566a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Not found */
+    #notFoundState {
+      display: none;
+      text-align: center;
+      margin-top: 80px;
+      max-width: 360px;
+    }
+    #notFoundState .flower { font-size: 56px; margin-bottom: 16px; }
+    #notFoundState h2 { font-size: 20px; color: #c0566a; margin-bottom: 10px; }
+    #notFoundState p { font-size: 14px; color: #a07060; font-family: sans-serif; line-height: 1.6; }
+
+    /* Card */
+    #cardState { display: none; width: 100%; max-width: 500px; }
+
+    .card-wrap {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(192, 86, 106, 0.12), 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+      border: 1.5px solid #f5dde4;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #c0566a 0%, #d4788a 100%);
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+    .card-logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .card-logo-sub {
+      font-size: 11px;
+      color: rgba(255,255,255,0.75);
+      font-family: sans-serif;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 28px 28px 24px;
+    }
+
+    .names-wrap {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .to-name {
+      font-size: 26px;
+      color: #3a2e2a;
+      font-style: italic;
+      margin-bottom: 2px;
+    }
+    .to-label {
+      font-size: 11px;
+      color: #b09080;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: sans-serif;
+      margin-bottom: 16px;
+    }
+    .from-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fdf6f0;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #a07060;
+      font-family: sans-serif;
+    }
+    .from-name-val { color: #c0566a; font-weight: bold; }
+
+    .divider {
+      border: none;
+      border-top: 1.5px dashed #f0d8e0;
+      margin: 20px 0;
+    }
+
+    .message-text {
+      font-size: 15px;
+      color: #5a4540;
+      line-height: 1.7;
+      text-align: center;
+      font-style: italic;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 24px;
+      min-height: 24px;
+    }
+
+    .video-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #111;
+      aspect-ratio: 16/9;
+      width: 100%;
+    }
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .card-footer {
+      padding: 16px 28px 24px;
+      text-align: center;
+      border-top: 1px solid #f5ece8;
+    }
+    .card-footer p {
+      font-size: 12px;
+      color: #c0a898;
+      font-family: sans-serif;
+    }
+    .card-footer a { color: #c0566a; text-decoration: none; }
+
+    footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: #c0a898;
+      font-family: sans-serif;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="loadingState">
+    <div class="spinner"></div>
+    <span>Loading your message…</span>
+  </div>
+
+  <div id="notFoundState">
+    <div class="flower">🌸</div>
+    <h2>Your message is being prepared</h2>
+    <p>This bouquet's gift message hasn't been attached yet.<br>Check back soon — it should be ready before delivery.</p>
+  </div>
+
+  <div id="cardState">
+    <div class="card-wrap">
+      <div class="card-header">
+        <div class="card-logo">🌸 CrochetSG</div>
+        <div class="card-logo-sub">A gift for you</div>
+      </div>
+
+      <div class="card-body">
+        <div class="names-wrap">
+          <div class="to-label">This bouquet is for</div>
+          <div class="to-name" id="toName"></div>
+          <div style="margin-top:12px;">
+            <span class="from-wrap">With love from <span class="from-name-val" id="fromName"></span> 💌</span>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="message-text" id="messageText"></div>
+
+        <div class="video-wrap" id="videoWrap">
+          <iframe
+            id="videoFrame"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            title="Gift video message"
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <p>Handmade with love by <a href="https://crochetsg.com" target="_blank">CrochetSG</a></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>gift.crochetsg.com &nbsp;·&nbsp; CrochetSG / SMESG ASIA PTE. LTD.</footer>
+
+  <script>
+    function getYouTubeEmbedUrl(url) {
+      try {
+        const u = new URL(url);
+        let videoId = null;
+        if (u.hostname === 'youtu.be') {
+          videoId = u.pathname.slice(1);
+        } else if (u.pathname.startsWith('/shorts/')) {
+          videoId = u.pathname.split('/')[2];
+        } else {
+          videoId = u.searchParams.get('v');
+        }
+        return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1` : null;
+      } catch { return null; }
+    }
+
+    async function loadCard() {
+      // Chip ID is the last path segment: /card/CHIP_ID
+      const chipId = window.location.pathname.split('/').filter(Boolean).pop();
+
+      if (!chipId || chipId === 'card') {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('notFoundState').style.display = 'block';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/card?chipId=${encodeURIComponent(chipId)}`);
+        document.getElementById('loadingState').style.display = 'none';
+
+        if (!res.ok) {
+          document.getElementById('notFoundState').style.display = 'block';
+          return;
+        }
+
+        const data = await res.json();
+
+        document.getElementById('toName').textContent = data.to_name;
+        document.getElementById('fromName').textContent = data.from_name;
+
+        const msgEl = document.getElementById('messageText');
+        if (data.message) {
+          msgEl.textContent = data.message;
+        } else {
+          msgEl.style.display = 'none';
+        }
+
+        const embedUrl = getYouTubeEmbedUrl(data.youtube_url);
+        if (embedUrl) {
+          document.getElementById('videoFrame').src = embedUrl;
+        } else {
+          document.getElementById('videoWrap').innerHTML = '<p style="color:#a07060;text-align:center;padding:24px;font-family:sans-serif;font-size:13px;">Video unavailable — please contact CrochetSG.</p>';
+        }
+
+        document.title = `A gift for ${data.to_name} — CrochetSG`;
+        document.getElementById('cardState').style.display = 'block';
+
+      } catch (err) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('notFoundState').style.display = 'block';
+      }
+    }
+
+    loadCard();
+  </script>
+</body>
+</html>
