@@ -75,7 +75,7 @@ export default async function handler(req, res) {
   // Send email notification to CrochetSG team
   try {
     await resend.emails.send({
-      from: 'CrochetSG Gift Platform <noreply@gift.crochetsg.com>',
+      from: 'CrochetSG Gift Platform <onboarding@resend.dev>',
       to: process.env.NOTIFY_EMAIL,
       subject: `New video message submitted — Order ${order_id}`,
       html: `
